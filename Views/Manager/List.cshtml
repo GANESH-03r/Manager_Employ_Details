@@ -1,0 +1,33 @@
+﻿
+
+@model List<Manger_And_Employee_Details.Models.Entites.Manager>
+
+    <table class="table">
+
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Number</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach(var manag in Model)
+            {
+              <tr>
+                  <td>@manag.Id</td>
+                  <td>@manag.Name</td>
+                  <td>@manag.Email</td>
+                  <td>@manag.PhoneNumber</td>
+                  <td><a asp-action="Edit" class="icon-btn text-primary" asp-route-id ="@manag.Id" ><i class="fas fa-edit "></i></a>
+                  <a asp-action="Delete" class="icon-btn text-danger" asp-route-id ="@manag.Id" ><i class="fas fa-trash-alt"></i></a></td>
+              </tr>
+        }
+
+        </tbody>
+   
+</table>
